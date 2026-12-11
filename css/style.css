@@ -110,7 +110,7 @@ a:focus-visible, button:focus-visible, [tabindex="-1"]:focus-visible {
   from { transform: translateY(46px) rotate(-3deg); opacity: 0; }
   to   { transform: none; opacity: 1; }
 }
-@media (min-width: 900px) { .card.is-open { transform: translateX(24%); } }
+@media (min-width: 960px) { .card.is-open { transform: translateX(50%); } }
 
 .inside, .face { position: absolute; inset: 0; border-radius: 3px; }
 
@@ -167,7 +167,7 @@ a:focus-visible, button:focus-visible, [tabindex="-1"]:focus-visible {
   content: ""; position: absolute; inset: 12px;
   border: 1px solid var(--line); pointer-events: none;
 }
-.back { transform: rotateY(180deg); padding: 30px; }
+.back { transform: rotateY(180deg); }
 .front {
   display: grid; grid-template-rows: auto 1fr auto;
   justify-items: center; text-align: center; padding: 30px 24px 28px;
@@ -202,6 +202,53 @@ a:focus-visible, button:focus-visible, [tabindex="-1"]:focus-visible {
 .h.r { clip-path: polygon(53% 0, 100% 0, 100% 100%, 51% 100%, 47% 78%, 55% 55%, 46% 30%); }
 .ask.is-cracked .h.l { transform: translate(-10px, 3px) rotate(-15deg); }
 .ask.is-cracked .h.r { transform: translate(10px, -2px) rotate(13deg); }
+
+/* Фотографии под спойлером*/
+.print {
+  position: relative; display: block; width: 100%; height: 100%; min-height: 0;
+  padding: 0; border: 0; overflow: hidden; cursor: pointer;
+  background: var(--paper-2); color: var(--ink);
+}
+.print:focus-visible { outline: 3px solid var(--stamp); outline-offset: -3px; }
+.print.is-revealed { cursor: default; }
+.ph { position: relative; display: block; overflow: hidden; aspect-ratio: 3 / 4; }
+.ph img {
+  display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 35%;
+  filter: blur(16px); transform: scale(1.15);
+  transition: filter 1s ease, transform 1s ease;
+}
+.print:not(.is-revealed):hover img { filter: blur(11px); }
+.print.is-revealed img { filter: none; transform: none; }
+.hint {
+  position: absolute; left: 50%; top: 50%;
+  transform: translate(-50%, -50%);
+  padding: 4px 9px; background: var(--paper); color: var(--ink);
+  font: 400 .72rem/1.3 var(--mono); white-space: nowrap;
+  transition: opacity .4s ease, transform .4s ease;
+}
+.print.is-revealed .hint { opacity: 0; transform: translate(-50%, -50%) scale(.9); }
+
+/* фотографии заполняют страницу полностью */
+.back { display: flex; flex-direction: column; padding: 28px 24px 24px; }
+.back .tag { margin-bottom: 12px; }
+.back .prints {
+  flex: 1; min-height: 0;
+  display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1.18fr; gap: 8px;
+}
+.back .print:nth-child(3) { grid-column: 1 / -1; }
+.back .ph { position: absolute; inset: 0; aspect-ratio: auto; }
+
+/* левая страница не видна, фотографии идут под открыткой */
+.below:empty { display: none; }
+.below {
+  width: min(86vw, 440px); max-height: 0; margin-top: 0; overflow: hidden; visibility: hidden;
+  transition: max-height .6s ease, margin-top .6s ease, visibility 0s .6s;
+}
+.stage.opened .below {
+  max-height: 320px; margin-top: 22px; visibility: visible;
+  transition: max-height .8s cubic-bezier(.6, .05, .25, 1) 1.1s, margin-top .8s ease 1.1s, visibility 0s 1.1s;
+}
+.below .prints { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
 
 /* Обратный отсчёт */
 .postcard {
