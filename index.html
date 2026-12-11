@@ -35,7 +35,10 @@
           <p class="sub" data-split>Осталось совсем немного!</p>
         </div>
 
-        <button class="again" id="again" type="button">свернуть</button>
+        <div class="row">
+          <button class="flip to-left" id="to-photos" type="button"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path d="M20 12H4M10 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square"/></svg><span>фото</span></button>
+          <button class="again" id="again" type="button">свернуть</button>
+        </div>
       </section>
 
       <div class="cover" id="cover">
@@ -48,7 +51,10 @@
           </button>
         </div>
         <div class="face back paper">
-          <p class="tag">твой подарок</p>
+          <div class="top">
+            <p class="tag">твой подарок</p>
+            <button class="flip to-right" id="to-text" type="button"><span>к тексту</span><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path d="M4 12h16M14 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square"/></svg></button>
+          </div>
           <div class="prints" id="prints" role="group" aria-label="Три фотографии под спойлером">
             <button class="print" type="button" style="--r:-3deg;--n:0" aria-label="Показать фотографию 1">
               <span class="ph">
@@ -73,7 +79,6 @@
       </div>
     </article>
 
-    <div class="below" id="below"></div>
   </main>
 
   <footer class="foot">
