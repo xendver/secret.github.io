@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#22302f">
   <title>Сюрприз</title>
-  <meta name="description" content="Небольшой сюрприз">
+  <meta name="description" content="Небольшая открытка с одним вопросом и одним ответом.">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23dcd8c0'/%3E%3Ctext x='16' y='26' font-size='28' text-anchor='middle' font-family='serif' font-style='italic' fill='%238f2d3a'%3E%3F%3C/text%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -14,11 +14,11 @@
 </head>
 <body>
   <main class="stage">
-    <h1 class="sr">Сюрприз</h1>
+    <h1 class="sr">Небольшой сюрприз</h1>
 
     <article class="card" id="card">
       <section class="inside paper" id="inside" aria-labelledby="headline">
-        <p class="tag">что-то в пути</p>
+        <p class="tag">подарок в пути</p>
         <svg class="postmark" viewBox="0 0 120 120" aria-hidden="true" focusable="false">
           <defs><path id="arc" d="M60,60 m-44,0 a44,44 0 1,1 88,0 a44,44 0 1,1 -88,0"/></defs>
           <circle cx="60" cy="60" r="57" fill="none" stroke="currentColor" stroke-width="2"/>
@@ -35,7 +35,7 @@
           <p class="sub" data-split>Осталось совсем немного!</p>
         </div>
 
-        <button class="again" id="again" type="button">свернуть открытку</button>
+        <button class="again" id="again" type="button">свернуть</button>
       </section>
 
       <div class="cover" id="cover">
@@ -47,11 +47,33 @@
             <span>Узнать ответ</span>
           </button>
         </div>
-        <div class="face back paper" aria-hidden="true">
-          <p class="tag">здесь пока пусто</p>
+        <div class="face back paper">
+          <p class="tag">твой подарок</p>
+          <div class="prints" id="prints" role="group" aria-label="Три фотографии под спойлером">
+            <button class="print" type="button" style="--r:-3deg;--n:0" aria-label="Показать фотографию 1">
+              <span class="ph">
+                <img src="img/print-1.jpg" width="749" height="1000" decoding="async" alt="Портативный фотопринтер и фотографии 50 на 76 миллиметров на фоне неба">
+                <span class="hint" aria-hidden="true">нажми</span>
+              </span>
+            </button>
+            <button class="print" type="button" style="--r:2deg;--n:1" aria-label="Показать фотографию 2">
+              <span class="ph">
+                <img src="img/print-2.jpg" width="749" height="1000" decoding="async" alt="Приложение Xiaomi Home, принтер и распечатанная фотография">
+                <span class="hint" aria-hidden="true">нажми</span>
+              </span>
+            </button>
+            <button class="print" type="button" style="--r:-2deg;--n:2" aria-label="Показать фотографию 3">
+              <span class="ph">
+                <img src="img/print-3.jpg" width="749" height="1000" decoding="async" alt="Xiaomi Portable Photo Printer 1S, кабель и упаковка фотобумаги на голубом пледе">
+                <span class="hint" aria-hidden="true">нажми</span>
+              </span>
+            </button>
+          </div>
         </div>
       </div>
     </article>
+
+    <div class="below" id="below"></div>
   </main>
 
   <footer class="foot">
