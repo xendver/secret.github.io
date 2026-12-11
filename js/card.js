@@ -8,10 +8,10 @@
   const ask = document.getElementById('ask');
   const again = document.getElementById('again');
   const headline = document.getElementById('headline');
-  const stage = card.closest('.stage');
+  const inside = document.getElementById('inside');
+  const toPhotos = document.getElementById('to-photos');
+  const toText = document.getElementById('to-text');
   const prints = Array.from(document.querySelectorAll('.print'));
-  const printsBox = document.getElementById('prints');
-  const below = document.getElementById('below');
   const front = cover.querySelector('.front');
   const back = cover.querySelector('.back');
   const wide = window.matchMedia('(min-width: 960px)');
@@ -20,16 +20,31 @@
 
   splitWords(card);
 
-  // пока открытка закрыта, левая страница недоступна с клавиатуры
-  back.inert = true;
-
-  // расположение картинок на узком и широком экране
-  function placePrints() {
-    const host = wide.matches ? back : below;
-    if (printsBox.parentElement !== host) host.appendChild(printsBox);
+  /* закрыта только обложка и открыты на широком экране обе страницы
+     на узком экране открыта одна из двух страниц, в зависимости от того, куда сдвинут разворот */
+  function syncInert() {
+    const open = card.classList.contains('is-open');
+    const narrow = !wide.matches;
+    const left = card.classList.contains('show-left');
+    front.inert = open;
+    back.inert = !open || (narrow && !left);
+    inside.inert = narrow && left;
   }
-  placePrints();
-  wide.addEventListener('change', placePrints);
+  syncInert();
+
+  wide.addEventListener('change', () => {
+    if (wide.matches) card.classList.remove('show-left');
+    syncInert();
+  });
+
+  /* стрелки для узкого экрана сдвигает разворот к фотографиям и обратно к тексту */
+  function flip(toLeft) {
+    card.classList.toggle('show-left', toLeft);
+    syncInert();
+    (toLeft ? toText : toPhotos).focus({ preventScroll: true });
+  }
+  toPhotos.addEventListener('click', () => flip(true));
+  toText.addEventListener('click', () => flip(false));
 
   // отдельное раскрытие каждой фотки из под спойлера
   prints.forEach((btn) => {
@@ -60,9 +75,7 @@
     // 2. Обложка распахивается
     setTimeout(() => {
       card.classList.add('is-open');
-      stage.classList.add('opened');
-      front.inert = true;
-      back.inert = false;
+      syncInert();
 
       // 3. Фокус переходит к тексту послания
       setTimeout(() => {
@@ -76,10 +89,8 @@
     if (busy || !card.classList.contains('is-open')) return;
     busy = true;
 
-    card.classList.remove('is-open');
-    stage.classList.remove('opened');
-    front.inert = false;
-    back.inert = true;
+    card.classList.remove('is-open', 'show-left');
+    syncInert();
     ask.classList.remove('is-cracked');
     ask.setAttribute('aria-expanded', 'false');
 
