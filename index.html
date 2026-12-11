@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#22302f">
+  <title>Сюрприз</title>
+  <meta name="description" content="Небольшая открытка с одним вопросом и одним ответом.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23dcd8c0'/%3E%3Ctext x='16' y='26' font-size='28' text-anchor='middle' font-family='serif' font-style='italic' fill='%238f2d3a'%3E%3F%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=IBM+Plex+Mono:wght@400&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <main class="stage">
+    <h1 class="sr">Сюрприз</h1>
+
+    <article class="card" id="card">
+      <section class="inside paper" id="inside" aria-labelledby="headline">
+        <p class="tag">что-то в пути</p>
+        <svg class="postmark" viewBox="0 0 120 120" aria-hidden="true" focusable="false">
+          <defs><path id="arc" d="M60,60 m-44,0 a44,44 0 1,1 88,0 a44,44 0 1,1 -88,0"/></defs>
+          <circle cx="60" cy="60" r="57" fill="none" stroke="currentColor" stroke-width="2"/>
+          <circle cx="60" cy="60" r="33" fill="none" stroke="currentColor" stroke-width="1"/>
+          <text font-family="IBM Plex Mono, monospace" font-size="9.2" fill="currentColor"><textPath href="#arc" textLength="270" lengthAdjust="spacing">ОСТАЛОСЬ СОВСЕМ НЕМНОГО / В ПУТИ /</textPath></text>
+          <text x="60" y="66" text-anchor="middle" font-family="Cormorant Garamond, serif" font-weight="600" font-style="italic" font-size="20" fill="currentColor">скоро</text>
+        </svg>
+
+        <div class="msg">
+          <h2 class="headline" id="headline" tabindex="-1">
+            <span data-split>Я прибуду</span>
+            <span data-split class="em">через несколько дней.</span>
+          </h2>
+          <p class="sub" data-split>Осталось совсем немного!</p>
+        </div>
+
+        <button class="again" id="again" type="button">свернуть открытку</button>
+      </section>
+
+      <div class="cover" id="cover">
+        <div class="face front paper">
+          <p class="tag">для Саши</p>
+          <p class="q" aria-hidden="true">?</p>
+          <button class="ask" id="ask" type="button" aria-expanded="false" aria-controls="inside">
+            <span class="seal" aria-hidden="true"><i class="h l"></i><i class="h r"></i></span>
+            <span>Узнать ответ</span>
+          </button>
+        </div>
+        <div class="face back paper" aria-hidden="true">
+          <p class="tag">здесь пока пусто</p>
+        </div>
+      </div>
+    </article>
+  </main>
+
+  <footer class="foot">
+    <nav aria-label="Варианты открытки">
+      <a href="index.html" aria-current="page">cюрприз</a>
+      <a href="countdown.html">отсчёт</a>
+    </nav>
+  </footer>
+
+  <script src="js/common.js"></script>
+  <script src="js/card.js"></script>
+</body>
+</html>
